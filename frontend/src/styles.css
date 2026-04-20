@@ -1,0 +1,17 @@
+body {
+  background-color: #f8f9fa;
+  font-family: Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+}
+
+h2, h5 {
+  font-weight: 600;
+}
