@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import api from '../api/axios';
 import { exportarExcel } from '../utils/exportExcel';
+import { exportarPDFColaboradores } from '../utils/exportPdf';
 import { Link } from 'react-router-dom';
 
 export default function Colaboradores() {
@@ -216,9 +217,23 @@ export default function Colaboradores() {
     </Link>
           <button
             className="btn btn-success"
-            onClick={() => exportarExcel(datosExcel, 'colaboradores')}
+            onClick={() => exportarExcel(datosExcel, 'colaboradores', 'Reporte de Colaboradores')}
           >
             Exportar Excel
+          </button>
+
+          <button
+            className="btn btn-danger"
+            onClick={() => exportarPDFColaboradores(colaboradoresFiltrados)}
+          >
+            Exportar PDF
+          </button>
+
+          <button
+            className="btn btn-outline-primary"
+            onClick={cargarColaboradores}
+          >
+            Recargar
           </button>
 
           <button

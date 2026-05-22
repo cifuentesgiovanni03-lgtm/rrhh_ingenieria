@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import api from '../api/axios';
 import { exportarExcel } from '../utils/exportExcel';
+import { exportarPDFProductividad } from '../utils/exportPdf';
 import { Link } from 'react-router-dom';
 
 export default function Productividad() {
@@ -163,9 +164,23 @@ export default function Productividad() {
 
           <button
             className="btn btn-success"
-            onClick={() => exportarExcel(datosExcel, 'productividad')}
+            onClick={() => exportarExcel(datosExcel, 'productividad', 'Reporte de Productividad')}
           >
             Exportar Excel
+          </button>
+
+          <button
+            className="btn btn-danger"
+            onClick={() => exportarPDFProductividad(productividadFiltrada)}
+          >
+            Exportar PDF
+          </button>
+
+          <button
+            className="btn btn-outline-primary"
+            onClick={cargarProductividad}
+          >
+            Recargar
           </button>
 
           <button

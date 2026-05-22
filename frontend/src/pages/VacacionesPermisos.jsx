@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api/axios';
 import { exportarExcel } from '../utils/exportExcel';
+import { exportarPDFVacacionesPermisos } from '../utils/exportPdf';
 
 export default function VacacionesPermisos() {
   const hoy = new Date().toISOString().slice(0, 10);
@@ -112,6 +113,12 @@ export default function VacacionesPermisos() {
           <Link to="/dashboard" className="btn btn-outline-secondary">
             Volver
           </Link>
+          <button className="btn btn-success" onClick={() => exportarExcel(saldos, 'vacaciones_saldos', 'Saldos de Vacaciones')}>
+            Excel Saldos
+          </button>
+          <button className="btn btn-danger" onClick={() => exportarPDFVacacionesPermisos(saldos, movimientos, permisos)}>
+            Exportar PDF
+          </button>
           <button className="btn btn-outline-primary" onClick={cargarTodo}>
             Recargar
           </button>

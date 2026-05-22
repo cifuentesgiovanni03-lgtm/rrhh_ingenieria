@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api/axios';
 import { exportarExcel } from '../utils/exportExcel';
+import { exportarPDFPrestaciones } from '../utils/exportPdf';
 
 export default function Prestaciones() {
   const [prestaciones, setPrestaciones] = useState([]);
@@ -263,9 +264,23 @@ export default function Prestaciones() {
 
           <button
             className="btn btn-success"
-            onClick={() => exportarExcel(datosExcel, 'prestaciones')}
+            onClick={() => exportarExcel(datosExcel, 'prestaciones', 'Reporte de Prestaciones Laborales')}
           >
             Exportar Excel
+          </button>
+
+          <button
+            className="btn btn-danger"
+            onClick={() => exportarPDFPrestaciones(prestacionesFiltradas)}
+          >
+            Exportar PDF
+          </button>
+
+          <button
+            className="btn btn-outline-primary"
+            onClick={cargarPrestaciones}
+          >
+            Recargar
           </button>
 
           <button

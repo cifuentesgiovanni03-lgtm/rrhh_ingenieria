@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api/axios';
+import { exportarExcel } from '../utils/exportExcel';
 
 export default function Usuarios() {
   const [usuarios, setUsuarios] = useState([]);
@@ -137,9 +138,21 @@ export default function Usuarios() {
           <h2 className="mb-1">Gestión de Usuarios</h2>
           <p className="text-muted mb-0">Administración de usuarios del sistema</p>
         </div>
-        <Link to="/dashboard" className="btn btn-outline-secondary">
-          Volver
-        </Link>
+        <div className="d-flex gap-2">
+          <Link to="/dashboard" className="btn btn-outline-secondary">
+            Volver
+          </Link>
+          <button
+            className="btn btn-success"
+            onClick={() => exportarExcel(
+              usuarios.map(u => ({ id: u.id, usuario: u.username, rol: u.rol })),
+              'usuarios',
+              'Reporte de Usuarios del Sistema'
+            )}
+          >
+            Exportar Excel
+          </button>
+        </div>
       </div>
 
       <div className="row g-4">

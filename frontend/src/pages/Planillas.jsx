@@ -165,7 +165,7 @@ export default function Planillas() {
     </Link>
           <button
             className="btn btn-success"
-            onClick={() => exportarExcel(datosExcel, 'planillas')}
+            onClick={() => exportarExcel(datosExcel, 'planillas', 'Reporte de Planillas')}
           >
             Exportar Excel
           </button>
